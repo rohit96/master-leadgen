@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "master-leadgen"
+version = "1.0.0"
+description = "Universal lead generation engine — scrape leads of any kind from 150+ data sources"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "playwright>=1.40",
+    "pyyaml>=6.0",
+    "openpyxl>=3.1",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.3"]
+
+[project.scripts]
+leadgen = "leadgen.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["leadgen*"]

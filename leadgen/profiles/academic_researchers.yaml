@@ -1,0 +1,71 @@
+# Academic Researchers — Search Profile
+# Finds researchers, professors, and PhD candidates
+
+name: academic_researchers
+description: Find academic researchers and professors by field or institution
+
+search_type: person
+
+target_roles:
+  - professor
+  - assistant professor
+  - associate professor
+  - researcher
+  - postdoc
+  - phd candidate
+  - research scientist
+
+target_industries:
+  - computer science
+  - machine learning
+  - artificial intelligence
+  - data science
+  - robotics
+  - nlp
+
+keywords:
+  - researcher
+  - professor
+  - phd
+  - publication
+  - paper
+
+enabled_categories:
+  - search_engines
+  - academic
+  - social
+  - developer
+  - events
+
+disabled_scrapers: []
+
+max_leads_per_scraper: 300
+max_total_leads: 5000
+
+scoring:
+  has_email: 3.0
+  has_linkedin: 2.0
+  has_github: 2.0
+  has_twitter: 1.0
+  has_title: 2.0
+  has_bio: 1.0
+  multiple_sources: 2.0
+  email_verified: 2.0
+  tag_scores:
+    professor: 3.0
+    researcher: 2.5
+    phd: 2.0
+    speaker: 1.5
+    open-source: 1.0
+  signal_scores:
+    h_index:
+      - [5, 0.5]
+      - [15, 1.0]
+      - [30, 2.0]
+    citation_count:
+      - [100, 0.5]
+      - [1000, 1.0]
+      - [5000, 2.0]
+    paper_count:
+      - [5, 0.5]
+      - [20, 1.0]

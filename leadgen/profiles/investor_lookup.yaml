@@ -1,0 +1,69 @@
+# Investor Lookup — Search Profile
+# Finds VCs, angel investors, and fund managers
+
+name: investor_lookup
+description: Find investors (VCs, angels, fund managers) by portfolio or sector
+
+search_type: person
+
+target_roles:
+  - managing partner
+  - general partner
+  - partner
+  - principal
+  - venture partner
+  - angel investor
+  - investment director
+
+target_industries:
+  - venture capital
+  - private equity
+  - angel investing
+  - fintech
+  - saas
+  - deeptech
+  - biotech
+
+keywords:
+  - investor
+  - venture capital
+  - angel investor
+  - fund manager
+  - portfolio company
+
+enabled_categories:
+  - search_engines
+  - professional
+  - startup_vc
+  - social
+  - news_media
+  - events
+
+disabled_scrapers: []
+
+max_leads_per_scraper: 500
+max_total_leads: 5000
+
+scoring:
+  has_email: 2.0
+  has_linkedin: 4.0
+  has_twitter: 2.0
+  has_phone: 1.5
+  has_title: 2.0
+  has_company: 1.5
+  has_bio: 1.0
+  multiple_sources: 2.0
+  many_sources: 1.5
+  email_verified: 2.0
+  tag_scores:
+    investor: 4.0
+    angel-investor: 3.5
+    managing-partner: 3.0
+    general-partner: 3.0
+    venture-partner: 2.5
+    board-member: 2.0
+  signal_scores:
+    portfolio_size:
+      - [5, 0.5]
+      - [20, 1.0]
+      - [50, 2.0]

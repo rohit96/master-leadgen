@@ -1,0 +1,48 @@
+# SaaS Decision Makers — Search Profile
+# Finds founders, CTOs, VPs at SaaS companies
+
+name: saas_decision_makers
+description: Find decision-makers at SaaS companies
+
+search_type: person
+
+target_roles:
+  - founder
+  - ceo
+  - cto
+  - vp-engineering
+  - head of engineering
+  - director of engineering
+
+target_industries:
+  - saas
+  - software
+  - cloud
+  - b2b
+
+keywords:
+  - saas
+  - software as a service
+
+enabled_categories:
+  - search_engines
+  - professional
+  - startup_vc
+  - b2b_directories
+  - news_media
+
+max_leads_per_scraper: 500
+max_total_leads: 5000
+
+scoring:
+  has_email: 2.0
+  has_linkedin: 3.0
+  has_phone: 2.0
+  has_title: 2.0
+  has_company: 1.5
+  multiple_sources: 2.0
+  tag_scores:
+    founder: 3.0
+    ceo: 3.0
+    cto: 3.0
+    vp-engineering: 2.0

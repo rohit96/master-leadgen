@@ -1,0 +1,67 @@
+# Freelancer Search — Search Profile
+# Finds top freelancers across platforms
+
+name: freelancer_search
+description: Find top freelancers and independent contractors by skill
+
+search_type: person
+
+target_roles:
+  - freelancer
+  - contractor
+  - consultant
+  - independent developer
+  - designer
+
+target_industries:
+  - software development
+  - design
+  - data science
+  - devops
+  - mobile development
+
+keywords:
+  - freelancer
+  - available for hire
+  - open to work
+  - contractor
+
+enabled_categories:
+  - search_engines
+  - freelance
+  - developer
+  - creative
+  - professional
+  - social
+  - package_registries
+
+disabled_scrapers: []
+
+max_leads_per_scraper: 300
+max_total_leads: 5000
+
+scoring:
+  has_email: 2.0
+  has_linkedin: 2.0
+  has_github: 3.0
+  has_twitter: 1.0
+  has_phone: 1.0
+  has_title: 1.5
+  has_bio: 1.0
+  multiple_sources: 2.0
+  many_sources: 1.5
+  email_verified: 2.0
+  tag_scores:
+    freelancer: 3.0
+    toptal: 2.0
+    open-source: 2.0
+    speaker: 1.5
+    top-rated: 2.5
+  signal_scores:
+    github_followers:
+      - [50, 0.5]
+      - [200, 1.0]
+      - [1000, 2.0]
+    npm_downloads:
+      - [1000, 0.5]
+      - [10000, 1.0]

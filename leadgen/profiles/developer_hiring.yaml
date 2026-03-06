@@ -1,0 +1,47 @@
+# Developer Hiring — Search Profile
+# Finds software developers by language, location, and activity
+
+name: developer_hiring
+description: Find software developers for hiring
+
+search_type: person
+
+target_roles:
+  - developer
+  - engineer
+  - programmer
+  - freelancer
+
+keywords: []
+
+enabled_categories:
+  - developer
+  - package_registries
+  - social
+  - job_boards
+  - freelance
+
+max_leads_per_scraper: 1000
+max_total_leads: 10000
+
+scoring:
+  has_email: 2.0
+  has_linkedin: 2.0
+  has_github: 3.0
+  has_twitter: 0.5
+  has_bio: 0.5
+  multiple_sources: 2.0
+  email_verified: 1.5
+  tag_scores:
+    freelancer: 2.0
+    open-source: 2.0
+    ai-ml: 1.5
+    consultant: 1.0
+  signal_scores:
+    github_followers:
+      - [20, 0.5]
+      - [100, 1.0]
+      - [1000, 2.0]
+    github_public_repos:
+      - [10, 0.5]
+      - [50, 1.0]

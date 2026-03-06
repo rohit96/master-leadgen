@@ -1,0 +1,16 @@
+.env
+leadgen/data/dedup.db
+leadgen/data/output/
+leadgen/data/checkpoints/
+leadgen/data/cache/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+*.log
+*.png
+*.jpg
+.DS_Store
+.claude/

@@ -1,0 +1,82 @@
+# Dead Startup Founders — Search Profile for Project Lazarus
+# Finds founders, co-founders, CTOs of dead/wound-down startups
+
+name: dead_startup_founders
+description: Find decision-makers of dead/wound-down startups for acquisition outreach
+
+search_type: person
+
+target_roles:
+  - founder
+  - co-founder
+  - cto
+  - ceo
+  - vp-engineering
+  - chief technology officer
+  - chief executive officer
+
+target_industries:
+  - fintech
+  - healthtech
+  - edtech
+  - saas
+  - marketplace
+  - mobility
+  - logistics
+  - crypto
+  - e-commerce
+
+keywords:
+  - shutdown
+  - wound down
+  - closed
+  - defunct
+
+# Which scraper categories to use
+enabled_categories:
+  - search_engines
+  - professional
+  - startup_vc
+  - domain_web
+  - developer
+  - social
+  - news_media
+
+# Individual scrapers to skip (if any)
+disabled_scrapers: []
+
+# Max leads per individual scraper
+max_leads_per_scraper: 500
+max_total_leads: 10000
+
+# Scoring rubric (overrides default)
+scoring:
+  has_email: 2.0
+  has_linkedin: 4.0
+  has_github: 1.0
+  has_twitter: 1.0
+  has_phone: 2.0
+  has_title: 1.5
+  has_company: 1.0
+  has_bio: 0.5
+  multiple_sources: 2.0
+  many_sources: 1.5
+  email_verified: 2.0
+  tag_scores:
+    founder: 4.0
+    co-founder: 4.0
+    cto: 3.5
+    ceo: 3.0
+    vp-engineering: 2.0
+    dead-startup: 3.0
+    team-page: 1.0
+    maker: 1.0
+    interview: 1.5
+  signal_scores:
+    funding_raised_usd:
+      - [100000, 0.5]
+      - [1000000, 1.0]
+      - [10000000, 2.0]
+    github_followers:
+      - [10, 0.5]
+      - [100, 1.0]
