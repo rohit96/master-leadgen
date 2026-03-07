@@ -218,11 +218,11 @@ class RedditScraper(BaseScraper):
 
         # Check relevance — must mention a target company or keyword
         # Require word-boundary match for short company names to avoid false positives
-        # (e.g. "Cushion" matching posts about actual cushions)
         relevant_company = ""
         for company in ctx.company_names:
             co_lower = company.lower()
             # For short names (<=8 chars), require word boundary match
+            # to avoid common-word false positives (e.g. "Bolt" matching unrelated posts)
             if len(co_lower) <= 8:
                 if re.search(r'\b' + re.escape(co_lower) + r'\b', combined_lower):
                     # Extra check: must also mention a role/startup/company context

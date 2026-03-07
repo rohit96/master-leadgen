@@ -36,7 +36,7 @@ STEP 1: What are you looking for?
 STEP 2: Which companies or targets?
   Enter company names to search for:
     Enter comma-separated values, OR a .csv file path
-  > Cushion AI, Zestimator, Finmark
+  > Acme Corp, Initech, Globex
 
 STEP 3 → 8: roles, keywords, locations, categories, limits, output...
 
@@ -59,7 +59,7 @@ leadgen
 
 ```bash
 # Full search using a YAML profile
-leadgen search -p dead_startup_founders -c "Cushion AI" -c "Finmark"
+leadgen search -p dead_startup_founders -c "Acme Corp" -c "Initech"
 
 # Search with companies from a CSV file
 leadgen search -p saas_decision_makers -f companies.csv

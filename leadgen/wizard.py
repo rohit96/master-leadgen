@@ -218,7 +218,7 @@ def run_wizard():
 
     domains = _ask_list(
         "Company domains (optional, for email discovery)",
-        hint="e.g. cushion.ai, acme.com",
+        hint="e.g. acme.com, initech.io",
     )
     click.echo()
 

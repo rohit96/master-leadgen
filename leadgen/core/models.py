@@ -49,7 +49,7 @@ class Lead:
     # Professional
     title: str = ""             # "CTO", "Founder & CEO", "Senior Engineer"
     company_name: str = ""
-    company_domain: str = ""    # e.g. "cushion.ai"
+    company_domain: str = ""    # e.g. "acme.com"
     industry: str = ""          # "fintech", "healthtech", "saas"
 
     # Location
