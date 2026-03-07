@@ -6,7 +6,7 @@ Universal lead generation engine that scrapes and enriches leads from **134 data
 
 ```bash
 # Clone and install
-git clone https://github.com/yourusername/master-leadgen.git
+git clone https://github.com/rohit96/master-leadgen.git
 cd master-leadgen
 pip install -e .
 playwright install chromium
