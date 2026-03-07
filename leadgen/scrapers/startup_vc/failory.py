@@ -1,7 +1,7 @@
 """Failory scraper — database of failed startups and their founders.
 
 Failory.com has a 'startup cemetery' and interviews with founders
-of failed startups — perfect for Project Lazarus.
+of failed startups — great for finding dead startup leads.
 """
 from __future__ import annotations
 

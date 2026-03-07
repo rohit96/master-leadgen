@@ -1,8 +1,8 @@
-# Dead Startup Founders — Search Profile for Project Lazarus
+# Dead Startup Founders — Search Profile
 # Finds founders, co-founders, CTOs of dead/wound-down startups
 
 name: dead_startup_founders
-description: Find decision-makers of dead/wound-down startups for acquisition outreach
+description: Find decision-makers of dead/wound-down startups
 
 search_type: person
 
