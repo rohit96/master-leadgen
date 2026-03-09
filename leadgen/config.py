@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import logging
 import os
+import re
+from datetime import date
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -26,6 +28,21 @@ for d in (OUTPUT_DIR, CHECKPOINT_DIR, CACHE_DIR):
 
 def get_env(key: str, default: str = "") -> str:
     return os.getenv(key, default)
+
+
+def get_project_dir(project_name: str) -> Path:
+    """Create and return a dated project output directory.
+
+    Format: YYYY-MM-DD_project-name/
+    Example: 2025-01-15_react-developers-us/
+
+    Slugifies the project name (lowercase, hyphens, no special chars).
+    """
+    slug = re.sub(r"[^a-z0-9]+", "-", project_name.lower()).strip("-")
+    folder_name = f"{date.today().isoformat()}_{slug}"
+    project_dir = OUTPUT_DIR / folder_name
+    project_dir.mkdir(parents=True, exist_ok=True)
+    return project_dir
 
 
 def setup_logging(verbose: bool = False) -> None:

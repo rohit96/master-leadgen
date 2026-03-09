@@ -11,7 +11,7 @@ import click
 import yaml
 
 from leadgen.config import (
-    DEDUP_DB_PATH, OUTPUT_DIR, PROFILES_DIR, setup_logging,
+    DEDUP_DB_PATH, OUTPUT_DIR, PROFILES_DIR, get_project_dir, setup_logging,
 )
 from leadgen.core.models import SearchContext
 
@@ -164,10 +164,12 @@ async def _search(profile_name, companies_file, companies, max_leads, output, fm
     else:
         leads = score_leads(leads)
 
-    # Export
+    # Export — use dated project folder
     if not output:
-        output = str(OUTPUT_DIR / f"{ctx.profile_name}_{ctx.run_id}.{fmt}")
+        project_dir = get_project_dir(ctx.profile_name)
+        output = str(project_dir / f"{ctx.profile_name}_{ctx.run_id}.{fmt}")
     out_path = Path(output)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
 
     if fmt == "csv":
         export_csv(leads, out_path)
@@ -249,7 +251,11 @@ async def _scrape(scraper_name, query, companies, max_leads, output):
     stats = await run_scraper(scraper, ctx, store, sem)
 
     leads = score_leads(store.get_all())
-    out_path = Path(output) if output else OUTPUT_DIR / f"{scraper_name}_{ctx.run_id}.csv"
+    if output:
+        out_path = Path(output)
+    else:
+        project_dir = get_project_dir(scraper_name)
+        out_path = project_dir / f"{scraper_name}_{ctx.run_id}.csv"
     export_csv(leads, out_path)
 
     click.echo(f"Done: {stats['new']} new leads -> {out_path}")
